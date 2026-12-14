@@ -1,0 +1,37 @@
+services:
+  postgres-test:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: transio_test
+      POSTGRES_USER: transio
+      POSTGRES_PASSWORD: transio_local
+    ports: ["127.0.0.1:15432:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d transio_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis-test:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:16379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  minio-test:
+    image: transio-minio:2025-10-15
+    pull_policy: build
+    build: ./infrastructure/minio
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: transio_local
+      MINIO_ROOT_PASSWORD: transio_local_secret
+    ports: ["127.0.0.1:19000:9000"]
+    tmpfs: [/data]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9000/minio/health/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 20

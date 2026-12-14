@@ -1,0 +1,8 @@
+# Transio UI implementation prompt
+Act as senior React TypeScript and Electron engineer. Read AGENTS.md, V1 spec, SRS and design references. Inspect screenshots and exported HTML/CSS; never claim inaccessible links were read. Preserve approved layout, lime accent, light/dark, spacing, typography, tables, dialogs and navigation. Refactor exported code into reusable components, not blind HTML copying. Report missing screens before inventing replacements.
+
+Web: dashboard, quick translation, CAT side-by-side editor, upload/OCR, glossary, TM, history, account, usage, auth, landing/download. Admin: separate owner-only layout, overview, users, CAT/live metadata, providers, cost, quota, health, audit, settings. No private content or payment features by default. Desktop: independent floating bilingual overlay, draggable/resizable, opacity, always-on-top, compact/subtitle, audio source, start/stop, reconnect, history/settings. Third-party meeting windows in screenshots are context only; do not build conferencing. Native behavior must be tested on Windows, exclusive fullscreen not guaranteed.
+
+Use React/Vite/TypeScript/Tailwind/shadcn/ui, reusable design tokens, accessible components, typed fictional mocks, explicit loading/error/empty states. No real AI or backend business logic in UI-only phase. Secure Electron IPC and context isolation.
+
+UI-01 design tokens, shared components, routes, workspace/admin/desktop layouts. UI-02 web screens. UI-03 desktop screens. UI-04 admin. UI-05 visual comparison, responsive/accessibility tests and builds. Implement only requested phase, plan before edits, report missing references and actual test results.

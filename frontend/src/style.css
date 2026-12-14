@@ -1,0 +1,2 @@
+@import "tailwindcss";
+:root{font-family:Inter,system-ui,sans-serif;color:#182018;background:#f5f7f2;color-scheme:light dark} main{max-width:720px;margin:32px auto;padding:24px} button{background:#a3e635;color:#17210b;border:0;border-radius:8px;padding:10px 16px;cursor:pointer} @media(prefers-color-scheme:dark){:root{color:#edf4e9;background:#171b17}}

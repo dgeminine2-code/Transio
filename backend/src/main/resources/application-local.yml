@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/transio}
+    username: ${DB_USER:transio}
+    password: ${DB_PASSWORD:transio_local}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+transio:
+  storage:
+    endpoint: ${STORAGE_ENDPOINT:http://localhost:9000}
+    access-key: ${STORAGE_ACCESS_KEY:transio_local}
+    secret-key: ${STORAGE_SECRET_KEY:transio_local_secret}
+    initialize-bucket: ${STORAGE_INITIALIZE_BUCKET:true}
