@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Transio Audio Lab</title>
+<link rel="stylesheet" href="./lab.css">
+</head><body>
+  <header><strong>Transio Audio Lab</strong><button id="close" type="button" aria-label="Đóng">×</button></header>
+  <main>
+    <div class="row">
+      <button id="start" type="button">Bắt đầu</button>
+      <button id="stop" type="button" disabled>Dừng</button>
+      <strong id="status" role="status">Chưa thu</strong>
+    </div>
+    <label class="meter">Mức âm <meter id="level" min="0" max="1" value="0"></meter></label>
+    <div class="row">
+      <button id="pin" type="button">Ghim</button>
+      <button id="opacity" type="button">Độ mờ</button>
+      <button id="compact" type="button">Thu gọn</button>
+      <button id="pass" type="button" aria-describedby="overlay-status">Xuyên chuột 8 giây</button>
+    </div>
+    <p id="overlay-status" aria-live="polite"></p>
+    <section id="details" aria-label="Cấu hình kiểm thử">
+      <label>Nguồn âm thanh <select id="source">
+        <option value="synthetic">Tín hiệu tổng hợp nội bộ</option>
+        <option value="microphone">Microphone</option>
+        <option value="system">Âm thanh hệ thống Windows</option>
+      </select></label>
+      <div class="row">
+        <label>Thiết bị mic <select id="device"><option value="">Mặc định</option></select></label>
+        <button id="devices" type="button">Tìm mic</button>
+      </div>
+      <label class="consent"><input id="consent" type="checkbox"> Cho phép thu nguồn đã chọn trong phiên thử riêng. Với loopback, chỉ phát âm thử. Với mic, dùng phòng yên tĩnh.</label>
+      <button id="tone" type="button" disabled>Phát tiếng thử 2 giây</button>
+      <button id="transport" type="button" disabled>Ngắt kênh đo</button>
+      <pre id="metrics" aria-live="off"></pre>
+    </section>
+  </main>
+  <script type="module" src="./renderer.mjs"></script>
+</body></html>

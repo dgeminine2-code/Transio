@@ -1,2 +1,3 @@
-/** Reserved business module: admin. No business implementation yet. */
+/** Owner administration entry points. */
+@org.springframework.modulith.ApplicationModule(allowedDependencies = "user")
 package com.transio.admin;

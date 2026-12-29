@@ -9,6 +9,8 @@ spring:
     url: ${DB_URL}
     username: ${DB_USER}
     password: ${DB_PASSWORD}
+    hikari:
+      connection-init-sql: SET TIME ZONE 'UTC'
   jpa:
     open-in-view: false
     hibernate:
@@ -20,6 +22,8 @@ spring:
     redis:
       host: ${REDIS_HOST}
       port: ${REDIS_PORT:6379}
+      connect-timeout: ${REDIS_CONNECT_TIMEOUT:2s}
+      timeout: ${REDIS_COMMAND_TIMEOUT:2s}
 server:
   address: ${SERVER_ADDRESS:127.0.0.1}
   port: ${SERVER_PORT:8080}
@@ -32,9 +36,28 @@ management:
     health:
       show-details: never
 transio:
+  ai:
+    llama-base-url: ${TRANSIO_LLAMA_BASE_URL:http://127.0.0.1:8081}
+    routes:
+      - provider: llama-cpp
+        capability: TRANSLATION
+        model: ${TRANSIO_LLAMA_MODEL:}
+        enabled: ${TRANSIO_LLAMA_ENABLED:false}
+        priority: 100
+  auth:
+    signing-key: ${TRANSIO_JWT_SECRET:}
+    access-ttl: ${TRANSIO_ACCESS_TOKEN_TTL:15m}
+    refresh-ttl: ${TRANSIO_REFRESH_TOKEN_TTL:30d}
+    owner-email: ${TRANSIO_OWNER_EMAIL:}
+    owner-password: ${TRANSIO_OWNER_PASSWORD:}
   storage:
     endpoint: ${STORAGE_ENDPOINT}
     access-key: ${STORAGE_ACCESS_KEY}
     secret-key: ${STORAGE_SECRET_KEY}
     bucket: ${STORAGE_BUCKET:transio-documents}
     initialize-bucket: ${STORAGE_INITIALIZE_BUCKET:false}
+    max-bytes: ${STORAGE_MAX_BYTES:20000000}
+    retention: ${STORAGE_RETENTION:24h}
+    pending-ttl: ${STORAGE_PENDING_TTL:15m}
+    retry-delay: ${STORAGE_RETRY_DELAY:PT1M}
+    orphan-scan-cron: ${STORAGE_ORPHAN_SCAN_CRON:0 0 3 * * *}

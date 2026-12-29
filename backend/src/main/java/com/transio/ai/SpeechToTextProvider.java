@@ -1,2 +1,2 @@
 package com.transio.ai;
-public interface SpeechToTextProvider { String transcribe(byte[] audio, String language); }
+interface SpeechToTextProvider extends AiProvider<AiRequest.Speech, AiResponse.Transcript> {}

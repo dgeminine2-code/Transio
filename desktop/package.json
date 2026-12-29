@@ -7,6 +7,10 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "start": "electron .",
+    "audio:build": "vite build prototype --config prototype/vite.config.mjs",
+    "audio:lab": "npm run audio:build && electron prototype/main.cjs",
+    "audio:smoke": "npm run audio:build && electron prototype/main.cjs --smoke",
+    "audio:smoke:mic": "npm run audio:build && electron prototype/main.cjs --smoke-mic",
     "test": "vitest run",
     "package:win": "npm run build && electron-builder --win nsis"
   },

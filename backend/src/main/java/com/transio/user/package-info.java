@@ -1,2 +1,2 @@
-/** Reserved business module: user. No business implementation yet. */
+/** User identity and preferences. */
 package com.transio.user;

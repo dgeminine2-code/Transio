@@ -1,2 +1,3 @@
-/** Reserved business module: quota. No business implementation yet. */
+/** Durable admission, usage accounting and budget enforcement. */
+@org.springframework.modulith.ApplicationModule(allowedDependencies = {})
 package com.transio.quota;

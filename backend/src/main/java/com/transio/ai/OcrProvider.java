@@ -1,2 +1,2 @@
 package com.transio.ai;
-public interface OcrProvider { String extract(byte[] image); }
+interface OcrProvider extends AiProvider<AiRequest.Ocr, AiResponse.ExtractedText> {}

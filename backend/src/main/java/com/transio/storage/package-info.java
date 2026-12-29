@@ -1,2 +1,3 @@
-/** Reserved business module: storage. No business implementation yet. */
+/** Owns private file metadata and object storage. */
+@org.springframework.modulith.ApplicationModule(allowedDependencies = {})
 package com.transio.storage;
