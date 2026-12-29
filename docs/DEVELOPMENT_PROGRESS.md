@@ -136,4 +136,4 @@ Phase 1 applied `V1__foundation.sql`. Phase 2.2 adds V2 without changing V1. The
 
 ## Recommended next task
 
-Review the Phase 2.5 results before authorizing Phase 2.6.
+Phase 3 — CAT Editor Web là mốc tiếp theo. Phase 2.8 đã được duyệt để tiếp tục phát triển cục bộ. Chờ yêu cầu bắt đầu Phase 3 trước khi triển khai.
